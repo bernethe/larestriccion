@@ -1,6 +1,7 @@
 ---
 import Moon from '@lucide/astro/icons/moon';
 import Sun from '@lucide/astro/icons/sun';
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import Analitica from '../components/Analitica.astro';
 import InvitacionInstalar from '../components/InvitacionInstalar.astro';
@@ -46,14 +47,21 @@ const enlace = 'underline decoration-celeste decoration-2 underline-offset-4';
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
     <Analitica />
+    <ClientRouter />
     <script is:inline>
       // Tema: sigue prefers-color-scheme salvo que el usuario haya elegido uno.
+      // Con las view transitions, el <html> nuevo llega sin la clase: se aplica
+      // de nuevo sobre el documento entrante antes de pintarlo.
       (() => {
-        const guardado = localStorage.getItem('tema');
-        const oscuro = guardado
-          ? guardado === 'oscuro'
-          : matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.classList.toggle('dark', oscuro);
+        const aplicarTema = (doc) => {
+          const guardado = localStorage.getItem('tema');
+          const oscuro = guardado
+            ? guardado === 'oscuro'
+            : matchMedia('(prefers-color-scheme: dark)').matches;
+          doc.documentElement.classList.toggle('dark', oscuro);
+        };
+        aplicarTema(document);
+        document.addEventListener('astro:before-swap', (e) => aplicarTema(e.newDocument));
       })();
     </script>
   </head>
@@ -102,7 +110,7 @@ const enlace = 'underline decoration-celeste decoration-2 underline-offset-4';
       <InvitacionInstalar />
     </main>
 
-    <footer class="mx-auto w-full max-w-3xl px-4 py-8 text-sm text-gris dark:text-linea">
+    <footer transition:persist="pie" class="mx-auto w-full max-w-3xl px-4 py-8 text-sm text-gris dark:text-linea">
       <ul class="mb-6 flex flex-wrap gap-x-5 gap-y-2">
         {
           PIE.map((clave) => (
@@ -140,6 +148,9 @@ const enlace = 'underline decoration-celeste decoration-2 underline-offset-4';
       if (import.meta.env.PROD && 'serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js');
       }
+      // Con las view transitions estos scripts corren una sola vez; lo que toca
+      // el contenido de la página se vuelve a enlazar en cada navegación.
+      // El pie se conserva entre páginas, así que sus eventos se enlazan una vez.
       document.getElementById('enlace-bernethe')?.addEventListener('click', () => registrarEvento('clic_bernethe'));
 
       // Logo animado de Bernethe: la animación dura unos 3 s, así que empieza
@@ -159,9 +170,12 @@ const enlace = 'underline decoration-celeste decoration-2 underline-offset-4';
         );
         document.querySelectorAll<HTMLImageElement>('img[data-animado]').forEach((img) => observador.observe(img));
       }
-      document.getElementById('cambiar-tema')?.addEventListener('click', () => {
-        const oscuro = document.documentElement.classList.toggle('dark');
-        localStorage.setItem('tema', oscuro ? 'oscuro' : 'claro');
+
+      document.addEventListener('astro:page-load', () => {
+        document.getElementById('cambiar-tema')?.addEventListener('click', () => {
+          const oscuro = document.documentElement.classList.toggle('dark');
+          localStorage.setItem('tema', oscuro ? 'oscuro' : 'claro');
+        });
       });
     </script>
   </body>

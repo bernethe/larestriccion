@@ -1,4 +1,5 @@
 ---
+import ChevronDown from '@lucide/astro/icons/chevron-down';
 import Layout from '../layouts/Layout.astro';
 import calendario from '../../calendario.json';
 import { formatearHora } from '../lib/estado';
@@ -77,13 +78,22 @@ const datosEstructurados = {
 
   <div class="prosa">
     <h1 class="text-3xl sm:text-4xl font-semibold">Preguntas frecuentes</h1>
-    {
-      preguntas.map((p) => (
-        <section>
-          <h2>{p.pregunta}</h2>
-          <p class="mt-2" set:html={p.html} />
-        </section>
-      ))
-    }
+    <p>Toque una pregunta para ver la respuesta.</p>
+    <div class="tarjeta divide-y divide-linea/60 overflow-hidden p-0! dark:divide-linea/20">
+      {
+        preguntas.map((p) => (
+          <details class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 hover:bg-celeste-10 group-open:bg-celeste-10 dark:hover:bg-white/5 dark:group-open:bg-white/5 [&::-webkit-details-marker]:hidden">
+              <h2 class="pt-0! text-base! font-semibold">{p.pregunta}</h2>
+              <ChevronDown
+                class="size-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
+            </summary>
+            <p class="px-5 pb-5" set:html={p.html} />
+          </details>
+        ))
+      }
+    </div>
   </div>
 </Layout>

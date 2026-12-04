@@ -15,7 +15,9 @@ import { URL_DEKRA } from '../lib/carros';
 
 <script>
   import { registrarEvento } from '../lib/analitica';
-  document.querySelectorAll('[data-dekra]').forEach((a) =>
-    a.addEventListener('click', () => registrarEvento('clic_dekra', { origen: 'revision-tecnica' })),
+  document.addEventListener('astro:page-load', () =>
+    document.querySelectorAll('[data-dekra]').forEach((a) =>
+      a.addEventListener('click', () => registrarEvento('clic_dekra', { origen: 'revision-tecnica' })),
+    ),
   );
 </script>
