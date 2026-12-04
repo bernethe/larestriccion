@@ -33,7 +33,7 @@ export interface MomentoCR {
   minutos: number;
 }
 
-export type MotivoSinRestriccion = 'fin-de-semana' | 'suspension' | 'fuera-de-horario';
+export type MotivoSinRestriccion = 'fin-de-semana' | 'suspension' | 'fuera-de-horario' | 'electrico';
 
 export type Estado =
   | { tipo: 'puede-circular' }
@@ -152,6 +152,16 @@ export function formatearDuracion(minutos: number): string {
   if (h === 0) return `${m} min`;
   if (m === 0) return `${h} h`;
   return `${h} h ${m} min`;
+}
+
+/** Estado de un carro: los eléctricos no tienen restricción ningún día. */
+export function estadoCarro(
+  carro: { digito: number; electrico?: boolean },
+  instante: Date,
+  cal: Calendario,
+): Estado {
+  if (carro.electrico) return { tipo: 'sin-restriccion', motivo: 'electrico', probable: false };
+  return estadoDigito(carro.digito, instante, cal);
 }
 
 /** "19:00" → "7:00 p.m."; "06:00" → "6:00 a.m."; "12:30" → "12:30 p.m." */

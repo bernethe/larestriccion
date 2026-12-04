@@ -3,6 +3,7 @@ import calendarioReal from '../../calendario.json';
 import {
   type Calendario,
   diaSemanaDe,
+  estadoCarro,
   estadoDigito,
   formatearDuracion,
   momentoCR,
@@ -163,6 +164,21 @@ describe('formatearDuracion', () => {
     [780, '13 h'],
   ])('%i → %s', (min, texto) => {
     expect(formatearDuracion(min)).toBe(texto);
+  });
+});
+
+describe('vehículos eléctricos', () => {
+  it('no tienen restricción en el día de su placa', () => {
+    expect(estadoCarro({ digito: 1, electrico: true }, cr(`${LUNES}T10:00`), cal)).toEqual({
+      tipo: 'sin-restriccion',
+      motivo: 'electrico',
+      probable: false,
+    });
+  });
+
+  it('los demás carros siguen la regla normal', () => {
+    expect(estadoCarro({ digito: 1, electrico: false }, cr(`${LUNES}T10:00`), cal).tipo).toBe('no-circula');
+    expect(estadoCarro({ digito: 1 }, cr(`${LUNES}T10:00`), cal).tipo).toBe('no-circula');
   });
 });
 

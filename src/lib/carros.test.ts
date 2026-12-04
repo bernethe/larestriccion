@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CLAVE, cargarCarros, guardarCarros, mesRevision, normalizar } from './carros';
+import { CLAVE, cargarCarros, digitosRestringibles, guardarCarros, mesRevision, normalizar } from './carros';
 import { formatearFecha, formatearHora, nombreMes } from './estado';
 
 const memoria = () => {
@@ -14,17 +14,40 @@ const memoria = () => {
 describe('Mis carros', () => {
   it('guarda y recupera la lista', () => {
     const m = memoria();
-    guardarCarros([{ id: 'a', nombre: 'Corolla', digito: 3 }, { id: 'b', nombre: 'Hilux', digito: 8 }], m);
+    guardarCarros(
+      [
+        { id: 'a', nombre: 'Corolla', digito: 3, electrico: false },
+        { id: 'b', nombre: 'iCar 03', digito: 5, electrico: true },
+      ],
+      m,
+    );
     expect(cargarCarros(m)).toEqual([
-      { id: 'a', nombre: 'Corolla', digito: 3 },
-      { id: 'b', nombre: 'Hilux', digito: 8 },
+      { id: 'a', nombre: 'Corolla', digito: 3, electrico: false },
+      { id: 'b', nombre: 'iCar 03', digito: 5, electrico: true },
     ]);
   });
 
-  it('solo guarda id, nombre y dígito, nunca otros datos', () => {
+  it('solo guarda id, nombre, dígito y si es eléctrico, nunca otros datos', () => {
     const m = memoria();
     guardarCarros([{ id: 'a', nombre: 'Corolla', digito: 3, placa: 'ABC123' } as never], m);
-    expect(m.datos.get(CLAVE)).toBe('[{"id":"a","nombre":"Corolla","digito":3}]');
+    expect(m.datos.get(CLAVE)).toBe('[{"id":"a","nombre":"Corolla","digito":3,"electrico":false}]');
+  });
+
+  it('los carros guardados antes de esta opción quedan como no eléctricos', () => {
+    expect(normalizar([{ id: 'a', nombre: 'Corolla', digito: 3 }])).toEqual([
+      { id: 'a', nombre: 'Corolla', digito: 3, electrico: false },
+    ]);
+    expect(normalizar([{ id: 'a', nombre: 'X', digito: 3, electrico: 'sí' }])[0].electrico).toBe(false);
+  });
+
+  it('los eléctricos no cuentan para los avisos', () => {
+    expect(
+      digitosRestringibles([
+        { id: 'a', nombre: 'iCar', digito: 5, electrico: true },
+        { id: 'b', nombre: 'Corolla', digito: 3, electrico: false },
+        { id: 'c', nombre: 'Hilux', digito: 3, electrico: false },
+      ]),
+    ).toEqual([3]);
   });
 
   it('descarta entradas dañadas y recorta nombres', () => {
@@ -39,9 +62,9 @@ describe('Mis carros', () => {
         { id: 'e', nombre: 'x'.repeat(50), digito: 5 },
       ]),
     ).toEqual([
-      { id: 'a', nombre: 'Corolla', digito: 3 },
-      { id: 'd', nombre: 'Carro 0', digito: 0 },
-      { id: 'e', nombre: 'x'.repeat(30), digito: 5 },
+      { id: 'a', nombre: 'Corolla', digito: 3, electrico: false },
+      { id: 'd', nombre: 'Carro 0', digito: 0, electrico: false },
+      { id: 'e', nombre: 'x'.repeat(30), digito: 5, electrico: false },
     ]);
   });
 

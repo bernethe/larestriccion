@@ -7,6 +7,8 @@ export interface Carro {
   id: string;
   nombre: string;
   digito: number;
+  /** Los vehículos eléctricos no tienen restricción (Ley 9518). */
+  electrico: boolean;
 }
 
 export const CLAVE = 'carros';
@@ -21,10 +23,10 @@ export function normalizar(datos: unknown): Carro[] {
   const carros: Carro[] = [];
   for (const c of datos) {
     if (!c || typeof c !== 'object') continue;
-    const { id, nombre, digito } = c as Record<string, unknown>;
+    const { id, nombre, digito, electrico } = c as Record<string, unknown>;
     if (typeof id !== 'string' || !id || !esDigito(digito)) continue;
     const limpio = typeof nombre === 'string' ? nombre.trim().slice(0, LARGO_NOMBRE) : '';
-    carros.push({ id, nombre: limpio || `Carro ${digito}`, digito });
+    carros.push({ id, nombre: limpio || `Carro ${digito}`, digito, electrico: electrico === true });
   }
   return carros;
 }
@@ -56,6 +58,11 @@ export function nuevoId(): string {
  */
 export function mesRevision(digito: number): number {
   return digito === 0 ? 10 : digito;
+}
+
+/** Dígitos de los carros que sí tienen restricción (sin los eléctricos). */
+export function digitosRestringibles(carros: Carro[]): number[] {
+  return [...new Set(carros.filter((c) => !c.electrico).map((c) => c.digito))];
 }
 
 export const URL_DEKRA = 'https://www.dekra.cr';

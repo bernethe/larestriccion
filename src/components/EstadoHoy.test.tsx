@@ -24,6 +24,14 @@ describe('textos del estado', () => {
     ).toBe('Ya puede circular. La restricción terminó a las 7:00 p.m.');
   });
 
+  it('un vehículo eléctrico no tiene restricción', () => {
+    expect(presentar({ tipo: 'sin-restriccion', motivo: 'electrico', probable: false }, 5)).toMatchObject({
+      titulo: 'Sin restricción',
+      detalle: 'Los vehículos eléctricos no tienen restricción ningún día.',
+      fondo: 'bg-amarillo',
+    });
+  });
+
   it('una suspensión sin confirmar lleva la nota de probable', () => {
     const p = presentar(
       {

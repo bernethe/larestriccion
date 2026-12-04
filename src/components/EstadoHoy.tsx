@@ -3,7 +3,7 @@ import calendarioJson from '../../calendario.json';
 import {
   type Calendario,
   type Estado,
-  estadoDigito,
+  estadoCarro,
   formatearDuracion,
   formatearFecha,
   formatearHora,
@@ -15,6 +15,7 @@ import {
   URL_DEKRA,
   cargarCarros,
   guardarCarros,
+  digitosRestringibles,
   mesRevision,
   nuevoId,
 } from '../lib/carros';
@@ -127,6 +128,9 @@ export function presentar(estado: Estado, digito: number): Presentacion {
       if (estado.motivo === 'fin-de-semana') {
         return { ...base, detalle: 'Los fines de semana no hay restricción.' };
       }
+      if (estado.motivo === 'electrico') {
+        return { ...base, detalle: 'Los vehículos eléctricos no tienen restricción ningún día.' };
+      }
       if (estado.motivo === 'fuera-de-horario') {
         return { ...base, detalle: `Ya puede circular. La restricción terminó a las ${FIN}` };
       }
@@ -139,8 +143,8 @@ export function presentar(estado: Estado, digito: number): Presentacion {
   }
 }
 
-function BloqueEstado({ digito, ahora }: { digito: number; ahora: Date }) {
-  const p = presentar(estadoDigito(digito, ahora, cal), digito);
+function BloqueEstado({ digito, electrico = false, ahora }: { digito: number; electrico?: boolean; ahora: Date }) {
+  const p = presentar(estadoCarro({ digito, electrico }, ahora, cal), digito);
   return (
     <div className={`${p.fondo} text-marino rounded-md p-4 flex gap-3 items-start`}>
       {p.icono}
@@ -221,11 +225,13 @@ function FormCarro({
   onGuardar,
   onCancelar,
 }: {
-  inicial: { nombre: string; digito: number | null };
-  onGuardar: (nombre: string, digito: number) => void;
+  inicial: { nombre: string; digito: number | null; electrico: boolean };
+  onGuardar: (nombre: string, digito: number, electrico: boolean) => void;
   onCancelar: () => void;
 }) {
   const idNombre = useId();
+  const idElectrico = useId();
+  const [electrico, setElectrico] = useState(inicial.electrico);
   const [nombre, setNombre] = useState(inicial.nombre);
   const [digito, setDigito] = useState<number | null>(inicial.digito);
   const [error, setError] = useState('');
@@ -236,7 +242,7 @@ function FormCarro({
       setError('Elija el último dígito de la placa.');
       return;
     }
-    onGuardar(nombre.trim() || `Carro ${digito}`, digito);
+    onGuardar(nombre.trim() || `Carro ${digito}`, digito, electrico);
   };
 
   return (
@@ -263,6 +269,21 @@ function FormCarro({
           setError('');
         }}
       />
+      <div className="flex items-start gap-3">
+        <input
+          id={idElectrico}
+          type="checkbox"
+          checked={electrico}
+          onChange={(e) => setElectrico(e.target.checked)}
+          className="mt-1 size-5 shrink-0 accent-marino dark:accent-celeste"
+        />
+        <label htmlFor={idElectrico}>
+          <span className="font-medium">Vehículo eléctrico</span>
+          <span className="block text-sm text-gris dark:text-linea">
+            Los vehículos eléctricos no tienen restricción (Ley 9518).
+          </span>
+        </label>
+      </div>
       {error && (
         <p role="alert" className="font-medium">
           {error}
@@ -353,17 +374,17 @@ export default function EstadoHoy() {
   const actualizar = (nuevos: Carro[]) => {
     setCarros(nuevos);
     guardarCarros(nuevos);
-    sincronizarDigitos(nuevos.map((c) => c.digito)).catch(() => {});
+    sincronizarDigitos(digitosRestringibles(nuevos)).catch(() => {});
   };
 
-  const agregar = (nombre: string, digito: number) => {
-    actualizar([...carros, { id: nuevoId(), nombre, digito }]);
+  const agregar = (nombre: string, digito: number, electrico: boolean) => {
+    actualizar([...carros, { id: nuevoId(), nombre, digito, electrico }]);
     registrarEvento('carro_guardado');
     setEdicion(null);
   };
 
-  const editar = (id: string, nombre: string, digito: number) => {
-    actualizar(carros.map((c) => (c.id === id ? { ...c, nombre, digito } : c)));
+  const editar = (id: string, nombre: string, digito: number, electrico: boolean) => {
+    actualizar(carros.map((c) => (c.id === id ? { ...c, nombre, digito, electrico } : c)));
     setEdicion(null);
   };
 
@@ -409,7 +430,7 @@ export default function EstadoHoy() {
                 {edicion?.tipo === 'editar' && edicion.id === carro.id ? (
                   <FormCarro
                     inicial={carro}
-                    onGuardar={(n, d) => editar(carro.id, n, d)}
+                    onGuardar={(n, d, e) => editar(carro.id, n, d, e)}
                     onCancelar={() => setEdicion(null)}
                   />
                 ) : (
@@ -417,6 +438,11 @@ export default function EstadoHoy() {
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <h3 className="text-lg font-semibold">
                         {carro.nombre} · {carro.digito}
+                        {carro.electrico && (
+                          <span className="ml-2 align-middle rounded-sm bg-celeste-20 px-2 py-0.5 text-xs font-medium text-marino">
+                            Eléctrico
+                          </span>
+                        )}
                       </h3>
                       <div className="flex gap-1">
                         <button
@@ -431,7 +457,7 @@ export default function EstadoHoy() {
                         </button>
                       </div>
                     </div>
-                    <BloqueEstado digito={carro.digito} ahora={ahora} />
+                    <BloqueEstado digito={carro.digito} electrico={carro.electrico} ahora={ahora} />
                     <Dekra digito={carro.digito} />
                   </>
                 )}
@@ -447,7 +473,7 @@ export default function EstadoHoy() {
             Agregar carro
           </h2>
           <FormCarro
-            inicial={{ nombre: '', digito: edicion.digito }}
+            inicial={{ nombre: '', digito: edicion.digito, electrico: false }}
             onGuardar={agregar}
             onCancelar={() => setEdicion(null)}
           />
@@ -464,7 +490,9 @@ export default function EstadoHoy() {
         )
       )}
 
-      {carros.length > 0 && avisosDisponibles() && <Avisos digitos={carros.map((c) => c.digito)} />}
+      {digitosRestringibles(carros).length > 0 && avisosDisponibles() && (
+        <Avisos digitos={digitosRestringibles(carros)} />
+      )}
 
       <p className="text-sm text-gris dark:text-linea">
         Última verificación: {formatearFecha(cal.actualizado)}.{' '}
