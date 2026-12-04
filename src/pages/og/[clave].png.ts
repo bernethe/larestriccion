@@ -92,7 +92,26 @@ export const GET: APIRoute = async ({ params }) => {
         ]),
         el('div', { display: 'flex', flexDirection: 'column', alignItems: 'flex-end', fontSize: 24 }, [
           el('div', { fontWeight: 700 }, 'larestriccion.com'),
-          el('div', { color: '#B4B2A9' }, 'Un producto de Bernethe'),
+          el('div', { display: 'flex', alignItems: 'center', gap: 8, color: '#B4B2A9' }, [
+            el('div', {}, 'Made with'),
+            // Corazón dibujado: Satori no tiene fuente de emojis.
+            {
+              type: 'svg',
+              props: {
+                width: 24,
+                height: 24,
+                viewBox: '0 0 24 24',
+                children: {
+                  type: 'path',
+                  props: {
+                    fill: '#E5484D',
+                    d: 'M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.1 4.5 6.8 4.5c2.1 0 3.5 1.1 5.2 3 1.7-1.9 3.1-3 5.2-3 3.7 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z',
+                  },
+                },
+              },
+            },
+            el('div', {}, 'by Bernethe'),
+          ]),
         ]),
       ]),
     ],
