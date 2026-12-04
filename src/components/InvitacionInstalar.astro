@@ -1,4 +1,5 @@
 ---
+import Download from '@lucide/astro/icons/download';
 /**
  * Invitación discreta a instalar el sitio en el teléfono, a partir de la
  * segunda visita. En Android y computadoras usa el aviso de instalación del
@@ -18,8 +19,9 @@
       type="button"
       data-accion="instalar"
       hidden
-      class="rounded-sm bg-marino px-3 py-1.5 font-medium text-white hover:bg-celeste hover:text-marino dark:bg-celeste dark:text-marino dark:hover:bg-white"
+      class="inline-flex items-center gap-2 rounded-sm bg-marino px-3 py-1.5 font-medium text-white hover:bg-celeste hover:text-marino dark:bg-celeste dark:text-marino dark:hover:bg-white"
     >
+      <Download class="size-4" aria-hidden="true" />
       Instalar
     </button>
     <button

@@ -19,6 +19,18 @@ import {
   mesRevision,
   nuevoId,
 } from '../lib/carros';
+import {
+  Ban,
+  Bell,
+  BellOff,
+  CalendarCheck,
+  CircleCheck,
+  ExternalLink,
+  Pencil,
+  Plus,
+  Trash2,
+  Zap,
+} from 'lucide-react';
 import { registrarEvento } from '../lib/analitica';
 import {
   activarAvisos,
@@ -37,7 +49,7 @@ const btnPrincipal =
 const btnSecundario =
   'inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 font-medium border border-linea hover:bg-celeste-20 dark:hover:bg-marino';
 const btnTexto =
-  'rounded-sm px-2 py-1 text-sm font-medium underline decoration-celeste decoration-2 underline-offset-4 hover:bg-celeste-20 dark:hover:bg-marino';
+  'inline-flex items-center gap-1.5 rounded-sm px-2 py-1 text-sm font-medium underline decoration-celeste decoration-2 underline-offset-4 hover:bg-celeste-20 dark:hover:bg-marino';
 
 /** La hora actual, refrescada cada 30 s y al volver a la pestaña. */
 function useAhora(): Date {
@@ -55,44 +67,10 @@ function useAhora(): Date {
   return ahora;
 }
 
-// ── Íconos de línea de 2 px, puntas redondeadas ──────────────────────────────
+// ── Íconos (Lucide): línea de 2 px, puntas redondeadas ──────────────────────
 
-function Icono({ children }: { children: ReactNode }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="size-9 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {children}
-    </svg>
-  );
-}
-
-const IconoPuede = () => (
-  <Icono>
-    <circle cx="12" cy="12" r="9" />
-    <path d="m8 12.5 2.5 2.5L16 9.5" />
-  </Icono>
-);
-const IconoNoCircula = () => (
-  <Icono>
-    <circle cx="12" cy="12" r="9" />
-    <path d="m5.6 5.6 12.8 12.8" />
-  </Icono>
-);
-const IconoLibre = () => (
-  <Icono>
-    <rect x="3.5" y="5" width="17" height="15" rx="2.5" />
-    <path d="M3.5 10h17M8 3v4M16 3v4" />
-    <path d="m9.5 15 2 2 3.5-3.5" />
-  </Icono>
-);
+const grande = { className: 'size-9 shrink-0', strokeWidth: 2, 'aria-hidden': true } as const;
+const chico = { className: 'size-4 shrink-0', strokeWidth: 2, 'aria-hidden': true } as const;
 
 // ── Estado ───────────────────────────────────────────────────────────────────
 
@@ -111,7 +89,7 @@ export function presentar(estado: Estado, digito: number): Presentacion {
         titulo: 'Puede circular',
         detalle: `Hoy no hay restricción para placas terminadas en ${digito}.`,
         fondo: 'bg-celeste',
-        icono: <IconoPuede />,
+        icono: <CircleCheck {...grande} />,
       };
     case 'no-circula':
       return {
@@ -121,10 +99,10 @@ export function presentar(estado: Estado, digito: number): Presentacion {
             ? `La restricción empieza a las ${INICIO}, en ${formatearDuracion(estado.minutosRestantes)}, y termina a las ${FIN}`
             : `La restricción termina en ${formatearDuracion(estado.minutosRestantes)}, a las ${FIN}`,
         fondo: 'bg-naranja',
-        icono: <IconoNoCircula />,
+        icono: <Ban {...grande} />,
       };
     case 'sin-restriccion': {
-      const base = { titulo: 'Sin restricción', fondo: 'bg-amarillo', icono: <IconoLibre /> };
+      const base = { titulo: 'Sin restricción', fondo: 'bg-amarillo', icono: <CalendarCheck {...grande} /> };
       if (estado.motivo === 'fin-de-semana') {
         return { ...base, detalle: 'Los fines de semana no hay restricción.' };
       }
@@ -173,6 +151,7 @@ function Dekra({ digito }: { digito: number }) {
         onClick={() => registrarEvento('clic_dekra', { origen: 'inicio' })}
       >
         Sacar cita<span className="sr-only"> en Dekra (se abre en una pestaña nueva)</span>
+        <ExternalLink {...chico} />
       </a>
     </div>
   );
@@ -353,6 +332,7 @@ function Avisos({ digitos }: { digitos: number[] }) {
         onClick={cambiar}
         disabled={estado === 'trabajando'}
       >
+        {activos ? <BellOff {...chico} /> : <Bell {...chico} />}
         {estado === 'trabajando' ? 'Un momento…' : activos ? 'Desactivar avisos' : 'Activar avisos'}
       </button>
     </section>
@@ -412,6 +392,7 @@ export default function EstadoHoy() {
                 className={btnPrincipal}
                 onClick={() => setEdicion({ tipo: 'nuevo', digito: digitoLibre })}
               >
+                <Plus {...chico} />
                 Guardar este carro
               </button>
             </>
@@ -439,7 +420,8 @@ export default function EstadoHoy() {
                       <h3 className="text-lg font-semibold">
                         {carro.nombre} · {carro.digito}
                         {carro.electrico && (
-                          <span className="ml-2 align-middle rounded-sm bg-celeste-20 px-2 py-0.5 text-xs font-medium text-marino">
+                          <span className="ml-2 inline-flex items-center gap-1 align-middle rounded-sm bg-celeste-20 px-2 py-0.5 text-xs font-medium text-marino">
+                            <Zap className="size-3.5" strokeWidth={2} aria-hidden="true" />
                             Eléctrico
                           </span>
                         )}
@@ -450,9 +432,11 @@ export default function EstadoHoy() {
                           className={btnTexto}
                           onClick={() => setEdicion({ tipo: 'editar', id: carro.id })}
                         >
+                          <Pencil {...chico} />
                           Editar<span className="sr-only"> {carro.nombre}</span>
                         </button>
                         <button type="button" className={btnTexto} onClick={() => borrar(carro)}>
+                          <Trash2 {...chico} />
                           Borrar<span className="sr-only"> {carro.nombre}</span>
                         </button>
                       </div>
@@ -485,6 +469,7 @@ export default function EstadoHoy() {
             className={btnSecundario}
             onClick={() => setEdicion({ tipo: 'nuevo', digito: null })}
           >
+            <Plus {...chico} />
             Agregar carro
           </button>
         )

@@ -1,4 +1,6 @@
 ---
+import Moon from '@lucide/astro/icons/moon';
+import Sun from '@lucide/astro/icons/sun';
 import '../styles/global.css';
 import Analitica from '../components/Analitica.astro';
 import InvitacionInstalar from '../components/InvitacionInstalar.astro';
@@ -68,10 +70,12 @@ const enlace = 'underline decoration-celeste decoration-2 underline-offset-4';
         <button
           id="cambiar-tema"
           type="button"
-          class="rounded-sm border border-linea px-3 py-1.5 text-sm dark:border-linea/60"
+          class="inline-flex items-center gap-2 rounded-sm border border-linea px-3 py-1.5 text-sm dark:border-linea/60"
           aria-label="Cambiar entre modo claro y oscuro"
         >
-          Cambiar tema
+          <Moon class="size-4 dark:hidden" aria-hidden="true" />
+          <Sun class="hidden size-4 dark:block" aria-hidden="true" />
+          Tema
         </button>
       </div>
       <nav aria-label="Principal" class="-mx-4 mt-3 overflow-x-auto px-4 pb-2">
