@@ -47,9 +47,9 @@ const FIN = formatearHora(cal.horario.fin);
 const btnPrincipal =
   'inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 font-medium bg-marino text-white hover:bg-celeste hover:text-marino dark:bg-celeste dark:text-marino dark:hover:bg-white';
 const btnSecundario =
-  'inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 font-medium border border-linea hover:bg-celeste-20 dark:hover:bg-marino';
+  'inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 font-medium border border-linea hover:bg-celeste-20 dark:hover:bg-noche-2';
 const btnTexto =
-  'inline-flex items-center gap-1.5 rounded-sm px-2 py-1 text-sm font-medium underline decoration-celeste decoration-2 underline-offset-4 hover:bg-celeste-20 dark:hover:bg-marino';
+  'inline-flex items-center gap-1.5 rounded-sm px-2 py-1 text-sm font-medium underline decoration-celeste decoration-2 underline-offset-4 hover:bg-celeste-20 dark:hover:bg-noche-2';
 
 /** La hora actual, refrescada cada 30 s y al volver a la pestaña. */
 function useAhora(): Date {
@@ -177,7 +177,7 @@ function SelectorDigito({
           <label
             key={d}
             className="cursor-pointer rounded-sm border border-linea py-2.5 text-center text-lg font-semibold
-              hover:bg-celeste-20 dark:hover:bg-marino
+              hover:bg-celeste-20 dark:hover:bg-noche-2
               has-[input:checked]:border-marino has-[input:checked]:bg-marino has-[input:checked]:text-white
               dark:has-[input:checked]:border-celeste dark:has-[input:checked]:bg-celeste dark:has-[input:checked]:text-marino
               has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2
@@ -341,7 +341,7 @@ function Avisos({ digitos }: { digitos: number[] }) {
 
 // ── Componente principal ─────────────────────────────────────────────────────
 
-const tarjeta = 'rounded-md border border-linea bg-white p-4 sm:p-5 dark:border-transparent dark:bg-marino-2';
+const tarjeta = 'rounded-md border border-linea bg-white p-4 sm:p-5 dark:border-transparent dark:bg-noche-2';
 
 type Edicion = { tipo: 'nuevo'; digito: number | null } | { tipo: 'editar'; id: string } | null;
 
@@ -481,7 +481,7 @@ export default function EstadoHoy() {
 
       <p className="text-sm text-gris dark:text-linea">
         Última verificación: {formatearFecha(cal.actualizado)}.{' '}
-        <a href={cal.fuente} className="underline decoration-celeste decoration-2 underline-offset-4">
+        <a target="_blank" rel="noopener" href={cal.fuente} className="underline decoration-celeste decoration-2 underline-offset-4">
           Fuente oficial: MOPT
         </a>
       </p>

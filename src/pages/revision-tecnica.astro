@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Ilustracion from '../components/Ilustracion.astro';
+import imgrevisionTecnica from '../assets/ilustraciones/revision-tecnica.webp';
 import DekraEnlace from '../components/DekraEnlace.astro';
 import { mesRevision } from '../lib/carros';
 import { nombreMes } from '../lib/estado';
@@ -14,6 +16,7 @@ const filas = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d) => ({
 <Layout pagina="revisionTecnica">
   <div class="prosa">
     <h1 class="text-3xl sm:text-4xl font-semibold">Mes de revisión técnica por placa</h1>
+    <Ilustracion src={imgrevisionTecnica} />
     <p>
       El mes de la revisión técnica vehicular depende del último dígito de su placa. Puede adelantarla un mes.
     </p>
@@ -46,10 +49,5 @@ const filas = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d) => ({
     <h2>Sacar cita</h2>
     <p>Las citas se sacan en el sitio de Dekra.</p>
     <DekraEnlace />
-    <p class="nota">
-      Fuente:{' '}
-      <a href="https://delfino.cr/2026/01/66-de-vehiculos-tienen-pendiente-su-inspeccion-tecnica-vehicular-de-enero">
-        Delfino (enero de 2026)</a>. El calendario oficial está en <a href="https://www.dekra.cr">dekra.cr</a>.
-    </p>
   </div>
 </Layout>

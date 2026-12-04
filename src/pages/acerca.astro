@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Ilustracion from '../components/Ilustracion.astro';
+import imgacerca from '../assets/ilustraciones/acerca.webp';
 import calendario from '../../calendario.json';
 import { formatearFecha } from '../lib/estado';
 ---
@@ -7,6 +9,7 @@ import { formatearFecha } from '../lib/estado';
 <Layout pagina="acerca">
   <div class="prosa">
     <h1 class="text-3xl sm:text-4xl font-semibold">Acerca de La Restricción</h1>
+    <Ilustracion src={imgacerca} />
     <p>
       La Restricción le dice en un segundo si su carro puede circular hoy en San José. Es gratis, no tiene
       anuncios y funciona en su celular.
@@ -14,7 +17,7 @@ import { formatearFecha } from '../lib/estado';
 
     <h2>Quién lo hace</h2>
     <p>
-      La Restricción es un producto de <a href="https://bernethe.com">Bernethe</a>, que hace sitios web para
+      La Restricción es un producto de <a target="_blank" rel="noopener" href="https://bernethe.com">Bernethe</a>, que hace sitios web para
       negocios y profesionales.
     </p>
 
@@ -24,27 +27,27 @@ import { formatearFecha } from '../lib/estado';
       calendario varias veces al año. Última verificación: {formatearFecha(calendario.actualizado)}.
     </p>
     <ul>
-      <li><a href="https://www.mopt.go.cr">MOPT</a>: fuente oficial.</li>
+      <li><a target="_blank" rel="noopener" href="https://www.mopt.go.cr">MOPT</a>: fuente oficial.</li>
       <li>
-        <a href="https://digital506.com/inicio-restriccion-vehicular-en-san-jose-desde-este-lunes-5-de-enero/">Digital506</a>:
+        <a target="_blank" rel="noopener" href="https://digital506.com/inicio-restriccion-vehicular-en-san-jose-desde-este-lunes-5-de-enero/">Digital506</a>:
         horario, zona y multa (enero de 2026).
       </li>
       <li>
-        <a href="https://elmundo.cr/costa-rica/mopt-recuerda-las-excepciones-a-la-restriccion-vehicular-por-numero-placas-en-san-jose/">El Mundo CR</a>:
+        <a target="_blank" rel="noopener" href="https://elmundo.cr/costa-rica/mopt-recuerda-las-excepciones-a-la-restriccion-vehicular-por-numero-placas-en-san-jose/">El Mundo CR</a>:
         excepciones (abril de 2023).
       </li>
       <li>
-        <a href="https://www.nacion.com/el-pais/asi-funcionara-la-restriccion-vehicular-en-san/33ZWF5SLTJGEDM4WBTSHMOWLQE/story/">La Nación</a>{' '}
-        y <a href="https://www.delfino.cr/2026/07/suspenderan-restriccion-vehicular-en-san-jose-durante-vacaciones-de-medio-ano">Delfino</a>:
+        <a target="_blank" rel="noopener" href="https://www.nacion.com/el-pais/asi-funcionara-la-restriccion-vehicular-en-san/33ZWF5SLTJGEDM4WBTSHMOWLQE/story/">La Nación</a>{' '}
+        y <a target="_blank" rel="noopener" href="https://www.delfino.cr/2026/07/suspenderan-restriccion-vehicular-en-san-jose-durante-vacaciones-de-medio-ano">Delfino</a>:
         suspensiones de 2025 y 2026.
       </li>
       <li>
-        <a href="https://www.openstreetmap.org/copyright">© colaboradores de OpenStreetMap</a>: datos del mapa.
+        <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© colaboradores de OpenStreetMap</a>: datos del mapa.
       </li>
     </ul>
     <p class="nota">
       Ante cualquier diferencia, lo que vale es lo que diga el MOPT. Si ve un dato desactualizado, escríbanos
-      desde <a href="https://bernethe.com">bernethe.com</a>.
+      desde <a target="_blank" rel="noopener" href="https://bernethe.com">bernethe.com</a>.
     </p>
   </div>
 </Layout>

@@ -16,7 +16,7 @@ const { ancho, alto, rutas, etiquetas = [] } = mapa as typeof mapa & {
     viewBox={`0 0 ${ancho} ${alto}`}
     role="img"
     aria-labelledby="mapa-titulo mapa-desc"
-    class="w-full h-auto rounded-md border border-linea bg-white dark:border-transparent dark:bg-marino-2"
+    class="w-full h-auto rounded-md border border-linea bg-white dark:border-transparent dark:bg-noche-2"
   >
     <title id="mapa-titulo">Mapa de la zona de restricción en San José</title>
     <desc id="mapa-desc">
@@ -34,7 +34,7 @@ const { ancho, alto, rutas, etiquetas = [] } = mapa as typeof mapa & {
     <g class="fill-marino dark:fill-white" font-size="15" font-weight="600" text-anchor="middle">
       {
         etiquetas.map((e) => (
-          <text x={e.x} y={e.y} class="stroke-white dark:stroke-marino-2" stroke-width="4" paint-order="stroke">
+          <text x={e.x} y={e.y} class="stroke-white dark:stroke-noche-2" stroke-width="4" paint-order="stroke">
             {e.nombre}
           </text>
         ))
@@ -42,8 +42,8 @@ const { ancho, alto, rutas, etiquetas = [] } = mapa as typeof mapa & {
     </g>
   </svg>
   <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-gris dark:text-linea">
-    <span>© <a href="https://www.openstreetmap.org/copyright" class="underline decoration-celeste decoration-2 underline-offset-4">colaboradores de OpenStreetMap</a></span>
-    <a href={mapa.osm} class="font-medium text-marino dark:text-white underline decoration-celeste decoration-2 underline-offset-4">
+    <span>© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright" class="underline decoration-celeste decoration-2 underline-offset-4">colaboradores de OpenStreetMap</a></span>
+    <a target="_blank" rel="noopener" href={mapa.osm} class="font-medium text-marino dark:text-white underline decoration-celeste decoration-2 underline-offset-4">
       Ver en OpenStreetMap
     </a>
   </figcaption>

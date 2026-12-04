@@ -10,6 +10,8 @@
   --color-celeste: #6DA6EC;
   --color-marino: #0F2A4A;
   --color-marino-2: #18385F;
+  --color-noche: #02090C;
+  --color-noche-2: #0C171C;
   --color-naranja: #EDAD6D;
   --color-amarillo: #EDCF6D;
   --color-gris: #5F5E5A;
@@ -24,7 +26,7 @@
 @layer base {
   html {
     @apply bg-celeste-10 text-marino font-sans antialiased;
-    @apply dark:bg-marino dark:text-white;
+    @apply dark:bg-noche dark:text-white;
   }
 
   /* Foco de teclado: contorno marino de 3 px (claro) o blanco (oscuro). */
@@ -54,6 +56,6 @@
     @apply text-sm text-gris dark:text-linea;
   }
   .tarjeta {
-    @apply rounded-md border border-linea bg-white p-5 dark:border-transparent dark:bg-marino-2;
+    @apply rounded-md border border-linea bg-white p-5 dark:border-transparent dark:bg-noche-2;
   }
 }

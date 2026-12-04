@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Ilustracion from '../components/Ilustracion.astro';
+import imgmulta from '../assets/ilustraciones/multa.webp';
 import calendario from '../../calendario.json';
 import { formatearHora } from '../lib/estado';
 
@@ -10,6 +12,7 @@ const fin = formatearHora(calendario.horario.fin);
 <Layout pagina="multa">
   <div class="prosa">
     <h1 class="text-3xl sm:text-4xl font-semibold">Multa por restricción vehicular</h1>
+    <Ilustracion src={imgmulta} />
 
     <div class="tarjeta">
       <p class="text-2xl font-semibold">Alrededor de ¢26.000</p>
@@ -41,7 +44,7 @@ const fin = formatearHora(calendario.horario.fin);
 
     <p class="nota">
       Fuente:{' '}
-      <a href="https://digital506.com/inicio-restriccion-vehicular-en-san-jose-desde-este-lunes-5-de-enero/">
+      <a target="_blank" rel="noopener" href="https://digital506.com/inicio-restriccion-vehicular-en-san-jose-desde-este-lunes-5-de-enero/">
         Digital506 (enero de 2026)</a>. El monto puede cambiar; el dato oficial lo da el MOPT.
     </p>
   </div>

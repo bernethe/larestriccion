@@ -1,10 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Ilustracion from '../components/Ilustracion.astro';
+import imgexcepciones from '../assets/ilustraciones/excepciones.webp';
 ---
 
 <Layout pagina="excepciones">
   <div class="prosa">
     <h1 class="text-3xl sm:text-4xl font-semibold">Quiénes no tienen restricción</h1>
+    <Ilustracion src={imgexcepciones} />
     <p>Estos vehículos pueden circular dentro de la zona aunque su placa tenga restricción ese día.</p>
 
     <ul>
@@ -31,7 +34,7 @@ import Layout from '../layouts/Layout.astro';
 
     <p class="nota">
       Fuente:{' '}
-      <a href="https://elmundo.cr/costa-rica/mopt-recuerda-las-excepciones-a-la-restriccion-vehicular-por-numero-placas-en-san-jose/">
+      <a target="_blank" rel="noopener" href="https://elmundo.cr/costa-rica/mopt-recuerda-las-excepciones-a-la-restriccion-vehicular-por-numero-placas-en-san-jose/">
         El Mundo CR, con información del MOPT (abril de 2023)</a>. Si su caso es dudoso, confírmelo con el MOPT.
     </p>
   </div>

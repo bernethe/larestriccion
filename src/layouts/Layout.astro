@@ -70,12 +70,12 @@ const enlace = 'underline decoration-celeste decoration-2 underline-offset-4';
         <button
           id="cambiar-tema"
           type="button"
-          class="inline-flex items-center gap-2 rounded-sm border border-linea px-3 py-1.5 text-sm dark:border-linea/60"
+          class="inline-flex size-9 items-center justify-center rounded-sm border border-linea dark:border-linea/60"
           aria-label="Cambiar entre modo claro y oscuro"
+          title="Cambiar entre modo claro y oscuro"
         >
-          <Moon class="size-4 dark:hidden" aria-hidden="true" />
-          <Sun class="hidden size-4 dark:block" aria-hidden="true" />
-          Tema
+          <Moon class="size-5 dark:hidden" aria-hidden="true" />
+          <Sun class="hidden size-5 dark:block" aria-hidden="true" />
         </button>
       </div>
       <nav aria-label="Principal" class="-mx-4 mt-3 overflow-x-auto px-4 pb-2">
@@ -86,7 +86,7 @@ const enlace = 'underline decoration-celeste decoration-2 underline-offset-4';
                 <a
                   href={PAGINAS[clave].ruta}
                   aria-current={actual(clave) ? 'page' : undefined}
-                  class="block rounded-sm px-3 py-1.5 font-medium hover:bg-celeste-20 dark:hover:bg-marino-2 aria-[current=page]:bg-marino aria-[current=page]:text-white dark:aria-[current=page]:bg-celeste dark:aria-[current=page]:text-marino"
+                  class="block rounded-sm px-3 py-1.5 font-medium hover:bg-celeste-20 dark:hover:bg-noche-2 aria-[current=page]:bg-marino aria-[current=page]:text-white dark:aria-[current=page]:bg-celeste dark:aria-[current=page]:text-marino"
                 >
                   {PAGINAS[clave].menu}
                 </a>
@@ -112,7 +112,7 @@ const enlace = 'underline decoration-celeste decoration-2 underline-offset-4';
           ))
         }
       </ul>
-      <a href="https://bernethe.com" id="enlace-bernethe" class="inline-flex flex-col gap-2 rounded-sm">
+      <a target="_blank" rel="noopener" href="https://bernethe.com" id="enlace-bernethe" class="inline-flex flex-col gap-2 rounded-sm">
         <span>Made with <span role="img" aria-label="love">❤️</span> by</span>
         <!-- Logo fijo; se cambia por el animado cuando el pie aparece en pantalla. -->
         <img

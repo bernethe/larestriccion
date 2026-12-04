@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Ilustracion from '../components/Ilustracion.astro';
+import imgferiados from '../assets/ilustraciones/feriados.webp';
 import calendario from '../../calendario.json';
 import { diaSemanaDe, formatearFecha, type Calendario } from '../lib/estado';
 
@@ -21,6 +23,7 @@ const periodos = [...cal.sinRestriccion]
 <Layout pagina="feriados">
   <div class="prosa">
     <h1 class="text-3xl sm:text-4xl font-semibold">Días sin restricción 2026–2027</h1>
+    <Ilustracion src={imgferiados} />
     <p>
       La restricción no aplica los fines de semana, los feriados ni durante las suspensiones que anuncia el
       MOPT. Estas son las fechas sin restricción que tenemos para los próximos meses.
