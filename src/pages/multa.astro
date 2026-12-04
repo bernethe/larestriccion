@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import calendario from '../../calendario.json';
+import { formatearHora } from '../lib/estado';
+
+const inicio = formatearHora(calendario.horario.inicio);
+const fin = formatearHora(calendario.horario.fin);
+---
+
+<Layout pagina="multa">
+  <div class="prosa">
+    <h1 class="text-3xl sm:text-4xl font-semibold">Multa por restricción vehicular</h1>
+
+    <div class="tarjeta">
+      <p class="text-2xl font-semibold">Alrededor de ¢26.000</p>
+      <p>más acumulación de puntos en su licencia.</p>
+    </div>
+
+    <p>
+      La multa aplica si circula dentro de Circunvalación o en el centro de San José en el día que le toca a
+      su placa, de lunes a viernes entre las {inicio} y las {fin}
+    </p>
+
+    <h2>Cómo evitarla</h2>
+    <ul>
+      <li>
+        <a href="/">Revise el estado de hoy</a> y guarde sus carros: le decimos en un segundo si pueden
+        circular.
+      </li>
+      <li>Si tiene que entrar a la zona, hágalo antes de las {inicio} o después de las {fin}</li>
+      <li>
+        Revise los <a href="/feriados/">días sin restricción</a>: feriados, Semana Santa y las suspensiones de fin
+        de año y de vacaciones.
+      </li>
+      <li>
+        Vea si su vehículo está entre las <a href="/excepciones/">excepciones</a>, como las motocicletas o el
+        permiso para dos carros en el mismo hogar.
+      </li>
+      <li>Consulte el <a href="/mapa/">mapa de la zona</a> para saber por dónde no pasar.</li>
+    </ul>
+
+    <p class="nota">
+      Fuente:{' '}
+      <a href="https://digital506.com/inicio-restriccion-vehicular-en-san-jose-desde-este-lunes-5-de-enero/">
+        Digital506 (enero de 2026)</a>. El monto puede cambiar; el dato oficial lo da el MOPT.
+    </p>
+  </div>
+</Layout>

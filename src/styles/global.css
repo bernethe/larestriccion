@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-500.css";
+@import "@fontsource/poppins/latin-600.css";
+@import "@fontsource/poppins/latin-700.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-celeste: #6DA6EC;
+  --color-marino: #0F2A4A;
+  --color-marino-2: #18385F;
+  --color-naranja: #EDAD6D;
+  --color-amarillo: #EDCF6D;
+  --color-gris: #5F5E5A;
+  --color-linea: #B4B2A9;
+  --color-celeste-10: #F0F6FD;
+  --color-celeste-20: #E2EDFB;
+  --font-sans: "Poppins", Arial, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+}
+
+@layer base {
+  html {
+    @apply bg-celeste-10 text-marino font-sans antialiased;
+    @apply dark:bg-marino dark:text-white;
+  }
+
+  /* Foco de teclado: contorno marino de 3 px (claro) o blanco (oscuro). */
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-marino dark:outline-white;
+  }
+}
+
+/* Texto de las páginas de contenido. */
+@layer components {
+  .prosa {
+    @apply space-y-4 leading-relaxed;
+  }
+  .prosa h2 {
+    @apply pt-4 text-xl font-semibold;
+  }
+  .prosa ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .prosa ol {
+    @apply list-decimal space-y-2 pl-6;
+  }
+  .prosa a {
+    @apply underline decoration-celeste decoration-2 underline-offset-4;
+  }
+  .prosa .nota {
+    @apply text-sm text-gris dark:text-linea;
+  }
+  .tarjeta {
+    @apply rounded-md border border-linea bg-white p-5 dark:border-transparent dark:bg-marino-2;
+  }
+}

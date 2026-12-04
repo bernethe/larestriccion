@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MapaZona from '../components/MapaZona.astro';
+import calendario from '../../calendario.json';
+import { formatearHora } from '../lib/estado';
+
+const inicio = formatearHora(calendario.horario.inicio);
+const fin = formatearHora(calendario.horario.fin);
+---
+
+<Layout pagina="mapa">
+  <h1 class="text-3xl sm:text-4xl font-semibold mb-2">Mapa de la zona</h1>
+  <p class="text-gris dark:text-linea mb-6">
+    La restricción aplica dentro del anillo de Circunvalación y en el centro de San José, de lunes a viernes,
+    de {inicio} a {fin}
+  </p>
+
+  <MapaZona />
+
+  <section class="mt-8 space-y-3" aria-labelledby="titulo-leyenda">
+    <h2 id="titulo-leyenda" class="text-xl font-semibold">Cómo leer el mapa</h2>
+    <ul class="space-y-2">
+      <li class="flex items-center gap-3">
+        <svg width="40" height="12" aria-hidden="true" class="shrink-0">
+          <path d="M3 6H37" class="stroke-marino" stroke-width="9" stroke-linecap="round" />
+          <path d="M3 6H37" class="stroke-celeste" stroke-width="5.5" stroke-linecap="round" />
+        </svg>
+        <span>Circunvalación: el límite de la zona.</span>
+      </li>
+      <li class="flex items-center gap-3">
+        <svg width="40" height="12" aria-hidden="true" class="shrink-0">
+          <path d="M3 6H37" class="stroke-marino/60 dark:stroke-white/60" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" />
+        </svg>
+        <span>Circunvalación Norte: por confirmar si forma parte de la zona.</span>
+      </li>
+      <li class="flex items-center gap-3">
+        <svg width="40" height="12" aria-hidden="true" class="shrink-0">
+          <path d="M3 6H37" class="stroke-linea" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <span>Vías principales, como referencia.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="mt-8 space-y-3" aria-labelledby="titulo-norte">
+    <h2 id="titulo-norte" class="text-xl font-semibold">¿Y Circunvalación Norte?</h2>
+    <p>
+      En 2023 se estudiaba sumar Circunvalación Norte a la zona, pero no encontramos que se aprobara. Lo
+      confirmaremos con el MOPT y actualizaremos este mapa.
+    </p>
+  </section>
+</Layout>

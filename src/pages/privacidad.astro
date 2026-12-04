@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// La sección de avisos solo aparece si OneSignal está configurado.
+const conAvisos = Boolean(import.meta.env.PUBLIC_ONESIGNAL_APP_ID);
+const conAnalitica = Boolean(import.meta.env.PUBLIC_GA_ID);
+---
+
+<Layout pagina="privacidad">
+  <div class="prosa">
+    <h1 class="text-3xl sm:text-4xl font-semibold">Privacidad</h1>
+    <p>La Restricción usa la menor cantidad de datos posible. Esto es lo que usa y para qué.</p>
+
+    <h2>Sus carros</h2>
+    <p>
+      Los carros que guarde se quedan solo en su navegador (en el almacenamiento local del navegador). Solo
+      guardamos el nombre que usted les ponga y el último dígito de la placa, nunca la placa completa. No los
+      recibimos en ningún servidor. Si borra los datos del navegador, la lista se borra.
+    </p>
+
+    {
+      conAvisos && (
+        <>
+          <h2>Avisos en su teléfono</h2>
+          <p>
+            Si activa los avisos, usamos <a href="https://onesignal.com/privacy_policy">OneSignal</a> para enviarlos.
+            OneSignal guarda su suscripción y los dígitos de placa que eligió, para avisarle solo cuando le toca. Puede
+            desactivar los avisos cuando quiera desde su navegador o desde el sitio.
+          </p>
+        </>
+      )
+    }
+
+    {
+      conAnalitica && (
+        <>
+          <h2>Estadísticas de visitas</h2>
+          <p>
+            Usamos <a href="https://policies.google.com/privacy">Google Analytics</a> para saber cuántas personas usan
+            el sitio y qué funciones les sirven, por ejemplo cuántas guardan un carro o instalan el sitio en su teléfono. No le
+            enviamos a Google Analytics el dígito de su placa ni el nombre de sus carros.
+          </p>
+        </>
+      )
+    }
+
+    <h2>Tema claro u oscuro</h2>
+    <p>Si cambia el tema, su preferencia se guarda en su navegador.</p>
+
+    <h2>Contacto</h2>
+    <p>
+      La Restricción es un producto de <a href="https://bernethe.com">Bernethe</a>. Para preguntas sobre
+      privacidad, escríbanos desde ese sitio.
+    </p>
+  </div>
+</Layout>

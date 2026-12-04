@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://larestriccion.com/sitemap-index.xml

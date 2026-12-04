@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DekraEnlace from '../components/DekraEnlace.astro';
+import { mesRevision } from '../lib/carros';
+import { nombreMes } from '../lib/estado';
+
+const filas = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d) => ({
+  digito: d,
+  mes: nombreMes(mesRevision(d)),
+  desde: nombreMes(mesRevision(d) - 1),
+}));
+---
+
+<Layout pagina="revisionTecnica">
+  <div class="prosa">
+    <h1 class="text-3xl sm:text-4xl font-semibold">Mes de revisión técnica por placa</h1>
+    <p>
+      El mes de la revisión técnica vehicular depende del último dígito de su placa. Puede adelantarla un mes.
+    </p>
+  </div>
+
+  <div class="tarjeta mt-6">
+    <table class="w-full text-left">
+      <thead>
+        <tr>
+          <th class="py-1 font-medium">Placa terminada en</th>
+          <th class="py-1 font-medium">Mes</th>
+          <th class="py-1 font-medium">Puede hacerla desde</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          filas.map((f) => (
+            <tr class="border-t border-linea/50">
+              <td class="py-2 font-semibold">{f.digito}</td>
+              <td class="py-2 first-letter:uppercase">{f.mes}</td>
+              <td class="py-2 first-letter:uppercase">{f.desde}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prosa mt-6">
+    <h2>Sacar cita</h2>
+    <p>Las citas se sacan en el sitio de Dekra.</p>
+    <DekraEnlace />
+    <p class="nota">
+      Fuente:{' '}
+      <a href="https://delfino.cr/2026/01/66-de-vehiculos-tienen-pendiente-su-inspeccion-tecnica-vehicular-de-enero">
+        Delfino (enero de 2026)</a>. El calendario oficial está en <a href="https://www.dekra.cr">dekra.cr</a>.
+    </p>
+  </div>
+</Layout>

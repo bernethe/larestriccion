@@ -1,0 +1,35 @@
+name: aviso-diario
+
+# Domingo a jueves a las 6:00 p.m. de Costa Rica (00:00 UTC del día siguiente),
+# para avisar la noche antes de cada día hábil. Si mañana no hay restricción
+# (fin de semana, feriado o suspensión), no envía nada.
+on:
+  schedule:
+    - cron: '0 0 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # para el keepalive
+
+jobs:
+  aviso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Sin ONESIGNAL_APP_ID y ONESIGNAL_API_KEY, termina sin enviar nada.
+      - run: node scripts/aviso-diario.ts
+        env:
+          ONESIGNAL_APP_ID: ${{ vars.ONESIGNAL_APP_ID }}
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+
+      # GitHub desactiva las tareas programadas de repositorios públicos tras
+      # 60 días sin actividad. Volver a habilitar el workflow reinicia ese plazo.
+      - name: Keepalive
+        if: always()
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/aviso-diario.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

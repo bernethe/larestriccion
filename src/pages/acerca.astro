@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import calendario from '../../calendario.json';
+import { formatearFecha } from '../lib/estado';
+---
+
+<Layout pagina="acerca">
+  <div class="prosa">
+    <h1 class="text-3xl sm:text-4xl font-semibold">Acerca de La Restricción</h1>
+    <p>
+      La Restricción le dice en un segundo si su carro puede circular hoy en San José. Es gratis, no tiene
+      anuncios y funciona en su celular.
+    </p>
+
+    <h2>Quién lo hace</h2>
+    <p>
+      La Restricción es un producto de <a href="https://bernethe.com">Bernethe</a>, que hace sitios web para
+      negocios y profesionales.
+    </p>
+
+    <h2>De dónde salen los datos</h2>
+    <p>
+      Las reglas y fechas vienen de los anuncios del MOPT y de notas de prensa que los reportan. Revisamos el
+      calendario varias veces al año. Última verificación: {formatearFecha(calendario.actualizado)}.
+    </p>
+    <ul>
+      <li><a href="https://www.mopt.go.cr">MOPT</a>: fuente oficial.</li>
+      <li>
+        <a href="https://digital506.com/inicio-restriccion-vehicular-en-san-jose-desde-este-lunes-5-de-enero/">Digital506</a>:
+        horario, zona y multa (enero de 2026).
+      </li>
+      <li>
+        <a href="https://elmundo.cr/costa-rica/mopt-recuerda-las-excepciones-a-la-restriccion-vehicular-por-numero-placas-en-san-jose/">El Mundo CR</a>:
+        excepciones (abril de 2023).
+      </li>
+      <li>
+        <a href="https://www.nacion.com/el-pais/asi-funcionara-la-restriccion-vehicular-en-san/33ZWF5SLTJGEDM4WBTSHMOWLQE/story/">La Nación</a>
+        y <a href="https://www.delfino.cr/2026/07/suspenderan-restriccion-vehicular-en-san-jose-durante-vacaciones-de-medio-ano">Delfino</a>:
+        suspensiones de 2025 y 2026.
+      </li>
+      <li>
+        <a href="https://www.openstreetmap.org/copyright">© colaboradores de OpenStreetMap</a>: datos del mapa.
+      </li>
+    </ul>
+    <p class="nota">
+      Ante cualquier diferencia, lo que vale es lo que diga el MOPT. Si ve un dato desactualizado, escríbanos
+      desde <a href="https://bernethe.com">bernethe.com</a>.
+    </p>
+  </div>
+</Layout>

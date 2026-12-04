@@ -1,0 +1,137 @@
+---
+import '../styles/global.css';
+import Analitica from '../components/Analitica.astro';
+import InvitacionInstalar from '../components/InvitacionInstalar.astro';
+import { MENU, PAGINAS, PIE, rutaImagen, type ClavePagina } from '../lib/paginas';
+
+interface Props {
+  pagina: ClavePagina;
+}
+
+const { pagina } = Astro.props;
+const { titulo, descripcion } = PAGINAS[pagina];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imagen = new URL(rutaImagen(pagina), Astro.site);
+const actual = (clave: ClavePagina) => clave === pagina;
+const enlace = 'underline decoration-celeste decoration-2 underline-offset-4';
+---
+
+<!doctype html>
+<html lang="es-CR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/iconos/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Restricción" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0F2A4A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="La Restricción" />
+    <meta property="og:locale" content="es_CR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+    <Analitica />
+    <script is:inline>
+      // Tema: sigue prefers-color-scheme salvo que el usuario haya elegido uno.
+      (() => {
+        const guardado = localStorage.getItem('tema');
+        const oscuro = guardado
+          ? guardado === 'oscuro'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', oscuro);
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh flex flex-col">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 rounded-sm bg-white px-3 py-2 text-marino"
+    >
+      Saltar al contenido
+    </a>
+    <header class="mx-auto w-full max-w-3xl px-4 pt-5">
+      <div class="flex items-center justify-between gap-4">
+        <a href="/" class="text-xl font-bold">La Restricción</a>
+        <button
+          id="cambiar-tema"
+          type="button"
+          class="rounded-sm border border-linea px-3 py-1.5 text-sm dark:border-linea/60"
+          aria-label="Cambiar entre modo claro y oscuro"
+        >
+          Cambiar tema
+        </button>
+      </div>
+      <nav aria-label="Principal" class="-mx-4 mt-3 overflow-x-auto px-4 pb-2">
+        <ul class="flex gap-1 whitespace-nowrap text-sm">
+          {
+            MENU.map((clave) => (
+              <li>
+                <a
+                  href={PAGINAS[clave].ruta}
+                  aria-current={actual(clave) ? 'page' : undefined}
+                  class="block rounded-sm px-3 py-1.5 font-medium hover:bg-celeste-20 dark:hover:bg-marino-2 aria-[current=page]:bg-marino aria-[current=page]:text-white dark:aria-[current=page]:bg-celeste dark:aria-[current=page]:text-marino"
+                >
+                  {PAGINAS[clave].menu}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido" class="mx-auto w-full max-w-3xl flex-1 px-4 pt-4">
+      <slot />
+      <InvitacionInstalar />
+    </main>
+
+    <footer class="mx-auto w-full max-w-3xl px-4 py-8 text-sm text-gris dark:text-linea">
+      <ul class="mb-6 flex flex-wrap gap-x-5 gap-y-2">
+        {
+          PIE.map((clave) => (
+            <li>
+              <a href={PAGINAS[clave].ruta} class={enlace}>{PAGINAS[clave].menu}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href="https://bernethe.com" id="enlace-bernethe" class="inline-flex flex-col gap-2 rounded-sm">
+        <span>Un producto de</span>
+        <img src="/bernethe/bernethe-logo-horizontal.svg" alt="Bernethe" width="140" height="29" class="dark:hidden" />
+        <img
+          src="/bernethe/bernethe-logo-horizontal-fondo-oscuro.svg"
+          alt="Bernethe"
+          width="140"
+          height="29"
+          class="hidden dark:block"
+        />
+      </a>
+    </footer>
+
+    <script>
+      import { registrarEvento } from '../lib/analitica';
+      // El service worker solo se registra en el sitio publicado, no en desarrollo.
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js');
+      }
+      document.getElementById('enlace-bernethe')?.addEventListener('click', () => registrarEvento('clic_bernethe'));
+      document.getElementById('cambiar-tema')?.addEventListener('click', () => {
+        const oscuro = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('tema', oscuro ? 'oscuro' : 'claro');
+      });
+    </script>
+  </body>
+</html>

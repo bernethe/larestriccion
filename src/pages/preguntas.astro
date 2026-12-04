@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import calendario from '../../calendario.json';
+import { formatearHora } from '../lib/estado';
+
+const inicio = formatearHora(calendario.horario.inicio);
+const fin = formatearHora(calendario.horario.fin);
+
+// Cada respuesta tiene una versión en HTML (para la página) y otra en texto
+// plano (para los datos estructurados FAQPage que lee Google).
+const preguntas: { pregunta: string; html: string; texto: string }[] = [
+  {
+    pregunta: '¿A qué hora es la restricción vehicular en San José?',
+    texto: `De lunes a viernes, de ${inicio} a ${fin}`,
+    html: `De lunes a viernes, de ${inicio} a ${fin} Antes y después de ese horario puede circular.`,
+  },
+  {
+    pregunta: '¿Qué placas no circulan cada día?',
+    texto:
+      'Lunes: placas terminadas en 1 y 2. Martes: 3 y 4. Miércoles: 5 y 6. Jueves: 7 y 8. Viernes: 9 y 0.',
+    html: 'Lunes: 1 y 2. Martes: 3 y 4. Miércoles: 5 y 6. Jueves: 7 y 8. Viernes: 9 y 0. Se toma en cuenta el último dígito de la placa. <a href="/">Vea el estado de hoy</a>.',
+  },
+  {
+    pregunta: '¿Dónde aplica la restricción?',
+    texto: 'Dentro del anillo de Circunvalación y en el centro de San José.',
+    html: 'Dentro del anillo de Circunvalación y en el centro de San José. <a href="/mapa/">Vea el mapa de la zona</a>.',
+  },
+  {
+    pregunta: '¿Circunvalación Norte forma parte de la zona de restricción?',
+    texto:
+      'Está por confirmar. En 2023 se estudiaba sumarla, pero no encontramos que se aprobara. Lo confirmaremos con el MOPT.',
+    html: 'Está por confirmar. En 2023 se estudiaba sumarla, pero no encontramos que se aprobara. Lo confirmaremos con el MOPT y actualizaremos el <a href="/mapa/">mapa</a>.',
+  },
+  {
+    pregunta: '¿Hay restricción los fines de semana y feriados?',
+    texto:
+      'No. La restricción no aplica los fines de semana, los feriados ni durante las suspensiones que anuncia el MOPT, como las de fin de año y vacaciones de medio año.',
+    html: 'No. La restricción no aplica los fines de semana, los feriados ni durante las suspensiones que anuncia el MOPT. <a href="/feriados/">Vea el calendario</a>.',
+  },
+  {
+    pregunta: '¿Las motocicletas tienen restricción?',
+    texto: 'No. Las motocicletas están entre las excepciones a la restricción.',
+    html: 'No. Las motocicletas están entre las <a href="/excepciones/">excepciones</a>.',
+  },
+  {
+    pregunta: '¿Cuánto es la multa por circular con restricción?',
+    texto: 'Alrededor de ¢26.000, más acumulación de puntos en la licencia.',
+    html: 'Alrededor de ¢26.000, más acumulación de puntos en la licencia. <a href="/multa/">Más sobre la multa</a>.',
+  },
+  {
+    pregunta: '¿Guardan el número de mi placa?',
+    texto:
+      'No. Sus carros se guardan solo en su navegador y solo con el último dígito de la placa, nunca la placa completa.',
+    html: 'No. Sus carros se guardan solo en su navegador y solo con el último dígito de la placa, nunca la placa completa. <a href="/privacidad/">Más sobre privacidad</a>.',
+  },
+];
+
+const datosEstructurados = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: preguntas.map((p) => ({
+    '@type': 'Question',
+    name: p.pregunta,
+    acceptedAnswer: { '@type': 'Answer', text: p.texto },
+  })),
+};
+---
+
+<Layout pagina="preguntas">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
+
+  <div class="prosa">
+    <h1 class="text-3xl sm:text-4xl font-semibold">Preguntas frecuentes</h1>
+    {
+      preguntas.map((p) => (
+        <section>
+          <h2>{p.pregunta}</h2>
+          <p class="mt-2" set:html={p.html} />
+        </section>
+      ))
+    }
+  </div>
+</Layout>

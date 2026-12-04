@@ -1,0 +1,15 @@
+{
+  "actualizado": "2026-12-03",
+  "fuente": "https://www.mopt.go.cr",
+  "horario": { "inicio": "06:00", "fin": "19:00", "zona": "America/Costa_Rica" },
+  "rotacion": { "1": [1, 2], "2": [3, 4], "3": [5, 6], "4": [7, 8], "5": [9, 0] },
+  "sinRestriccion": [
+    { "desde": "2026-12-21", "hasta": "2027-01-01", "motivo": "Fin de año", "confirmado": false },
+    { "desde": "2027-03-25", "hasta": "2027-03-26", "motivo": "Semana Santa", "confirmado": true },
+    { "desde": "2027-07-05", "hasta": "2027-07-16", "motivo": "Vacaciones de medio año", "confirmado": false },
+    { "desde": "2027-08-02", "hasta": "2027-08-02", "motivo": "Virgen de los Ángeles", "confirmado": true },
+    { "desde": "2027-08-31", "hasta": "2027-08-31", "motivo": "Día de la Persona Negra y la Cultura Afrocostarricense", "confirmado": true },
+    { "desde": "2027-09-15", "hasta": "2027-09-15", "motivo": "Independencia", "confirmado": true },
+    { "desde": "2027-12-01", "hasta": "2027-12-01", "motivo": "Abolición del Ejército", "confirmado": true }
+  ]
+}

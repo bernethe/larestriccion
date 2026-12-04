@@ -1,0 +1,50 @@
+---
+/**
+ * Mapa de la zona de restricción. Los trazos vienen de OpenStreetMap y se
+ * generan con `npm run mapa` (scripts/generar-mapa.mjs). Los colores siguen
+ * el tema claro u oscuro con las clases de Tailwind.
+ */
+import mapa from '../data/mapa.json';
+
+const { ancho, alto, rutas, etiquetas = [] } = mapa as typeof mapa & {
+  etiquetas?: { nombre: string; x: number; y: number }[];
+};
+---
+
+<figure class="m-0">
+  <svg
+    viewBox={`0 0 ${ancho} ${alto}`}
+    role="img"
+    aria-labelledby="mapa-titulo mapa-desc"
+    class="w-full h-auto rounded-md border border-linea bg-white dark:border-transparent dark:bg-marino-2"
+  >
+    <title id="mapa-titulo">Mapa de la zona de restricción en San José</title>
+    <desc id="mapa-desc">
+      La restricción aplica dentro del anillo de Circunvalación, marcado con una línea celeste gruesa, y en
+      el centro de San José. La línea punteada es Circunvalación Norte, que no se ha confirmado como parte de
+      la zona.
+    </desc>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d={rutas.secundarias} class="stroke-linea/70 dark:stroke-linea/30" stroke-width="1.2" />
+      <path d={rutas.principales} class="stroke-linea dark:stroke-linea/60" stroke-width="2.2" />
+      <path d={rutas.norte} class="stroke-marino/60 dark:stroke-white/60" stroke-width="3" stroke-dasharray="2 7" />
+      <path d={rutas.circunvalacion} class="stroke-marino dark:stroke-marino" stroke-width="9" />
+      <path d={rutas.circunvalacion} class="stroke-celeste" stroke-width="5.5" />
+    </g>
+    <g class="fill-marino dark:fill-white" font-size="15" font-weight="600" text-anchor="middle">
+      {
+        etiquetas.map((e) => (
+          <text x={e.x} y={e.y} class="stroke-white dark:stroke-marino-2" stroke-width="4" paint-order="stroke">
+            {e.nombre}
+          </text>
+        ))
+      }
+    </g>
+  </svg>
+  <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-gris dark:text-linea">
+    <span>© <a href="https://www.openstreetmap.org/copyright" class="underline decoration-celeste decoration-2 underline-offset-4">colaboradores de OpenStreetMap</a></span>
+    <a href={mapa.osm} class="font-medium text-marino dark:text-white underline decoration-celeste decoration-2 underline-offset-4">
+      Ver en OpenStreetMap
+    </a>
+  </figcaption>
+</figure>

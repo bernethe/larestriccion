@@ -1,0 +1,107 @@
+---
+/**
+ * Invitación discreta a instalar el sitio en el teléfono, a partir de la
+ * segunda visita. En Android y computadoras usa el aviso de instalación del
+ * navegador; en iPhone explica cómo agregarlo a la pantalla de inicio.
+ */
+---
+
+<aside id="invitacion-instalar" hidden class="tarjeta mt-8 text-sm" aria-labelledby="invitacion-titulo">
+  <p id="invitacion-titulo" class="font-semibold">Instalar en su teléfono</p>
+  <p data-texto="android" hidden class="mt-1">Ábralo como una app, aun sin conexión.</p>
+  <p data-texto="ios" hidden class="mt-1">
+    En Safari, toque <span class="font-semibold">Compartir</span> y luego
+    <span class="font-semibold">Agregar a inicio</span>.
+  </p>
+  <div class="mt-3 flex flex-wrap gap-2">
+    <button
+      type="button"
+      data-accion="instalar"
+      hidden
+      class="rounded-sm bg-marino px-3 py-1.5 font-medium text-white hover:bg-celeste hover:text-marino dark:bg-celeste dark:text-marino dark:hover:bg-white"
+    >
+      Instalar
+    </button>
+    <button
+      type="button"
+      data-accion="cerrar"
+      class="rounded-sm border border-linea px-3 py-1.5 font-medium hover:bg-celeste-20 dark:hover:bg-marino"
+    >
+      Ahora no
+    </button>
+  </div>
+</aside>
+
+<script>
+  import { registrarEvento } from '../lib/analitica';
+
+  interface EventoInstalar extends Event {
+    prompt: () => Promise<void>;
+    userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+  }
+
+  const caja = document.getElementById('invitacion-instalar')!;
+  const boton = caja.querySelector<HTMLButtonElement>('[data-accion="instalar"]')!;
+  const texto = (tipo: string) => caja.querySelector<HTMLElement>(`[data-texto="${tipo}"]`)!;
+
+  const leer = (k: string) => {
+    try {
+      return localStorage.getItem(k);
+    } catch {
+      return null;
+    }
+  };
+  const escribir = (k: string, v: string) => {
+    try {
+      localStorage.setItem(k, v);
+    } catch {}
+  };
+
+  // Una visita = una sesión del navegador, no cada página que se abre.
+  try {
+    if (!sessionStorage.getItem('visita-contada')) {
+      sessionStorage.setItem('visita-contada', '1');
+      escribir('visitas', String(Number(leer('visitas') ?? 0) + 1));
+    }
+  } catch {}
+
+  const instalada =
+    matchMedia('(display-mode: standalone)').matches ||
+    (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  const toca = Number(leer('visitas') ?? 0) >= 2 && !leer('instalar-descartado') && !instalada;
+  const esIos = /iphone|ipad|ipod/i.test(navigator.userAgent) && !('MSStream' in window);
+
+  let aviso: EventoInstalar | null = null;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    aviso = e as EventoInstalar;
+    if (!toca) return;
+    texto('android').hidden = false;
+    boton.hidden = false;
+    caja.hidden = false;
+  });
+
+  if (toca && esIos) {
+    texto('ios').hidden = false;
+    caja.hidden = false;
+  }
+
+  boton.addEventListener('click', async () => {
+    if (!aviso) return;
+    await aviso.prompt();
+    await aviso.userChoice;
+    aviso = null;
+    caja.hidden = true;
+  });
+
+  caja.querySelector('[data-accion="cerrar"]')!.addEventListener('click', () => {
+    escribir('instalar-descartado', '1');
+    caja.hidden = true;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    registrarEvento('pwa_instalada');
+    caja.hidden = true;
+  });
+</script>

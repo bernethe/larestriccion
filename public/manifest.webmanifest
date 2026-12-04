@@ -1,0 +1,17 @@
+{
+  "name": "La Restricción",
+  "short_name": "Restricción",
+  "description": "Consulte si su carro puede circular hoy en San José.",
+  "lang": "es-CR",
+  "dir": "ltr",
+  "start_url": "/?origen=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0F2A4A",
+  "theme_color": "#0F2A4A",
+  "icons": [
+    { "src": "/iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,23 +1,36 @@
 {
   "name": "larestriccion",
-  "version": "1.0.0",
-  "description": "Sitio web donde podrás ver la restricción vehicular sanitaria emitida por Costa Rica en semana santa a causa del coronavirus.",
-  "main": "index.js",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "mapa": "node scripts/generar-mapa.mjs",
+    "iconos": "node scripts/generar-iconos.mjs"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/bernethe/larestriccion.git"
-  },
-  "author": "Harold Bernethe Soto González",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/bernethe/larestriccion/issues"
-  },
-  "homepage": "https://github.com/bernethe/larestriccion#readme",
   "dependencies": {
-    "bootstrap": "^4.4.1",
-    "normalize-scss": "^7.0.1"
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/poppins": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.4.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6",
+    "vitest": "^4.1.12"
   }
 }

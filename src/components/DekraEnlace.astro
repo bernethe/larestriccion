@@ -1,0 +1,21 @@
+---
+import { URL_DEKRA } from '../lib/carros';
+---
+
+<a
+  href={URL_DEKRA}
+  target="_blank"
+  rel="noopener"
+  data-dekra
+  class="not-prose inline-flex items-center justify-center rounded-sm bg-naranja px-4 py-2.5 font-medium text-marino no-underline hover:bg-celeste"
+  style="text-decoration: none"
+>
+  Sacar cita en Dekra<span class="sr-only"> (se abre en una pestaña nueva)</span>
+</a>
+
+<script>
+  import { registrarEvento } from '../lib/analitica';
+  document.querySelectorAll('[data-dekra]').forEach((a) =>
+    a.addEventListener('click', () => registrarEvento('clic_dekra', { origen: 'revision-tecnica' })),
+  );
+</script>
